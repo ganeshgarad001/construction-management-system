@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Construction Management System</h1>
+        <p>Simple project, task, material, expense and progress tracker</p>
+    </header>
+
+    <section id="loginSection" class="card">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p class="hint">Try: admin/admin123, worker1/worker123, engineer1/engineer123</p>
+        <p id="loginMessage"></p>
+    </section>
+
+    <section id="appSection" class="hidden">
+        <div class="toolbar">
+            <p id="welcomeText"></p>
+            <button id="logoutBtn" class="danger">Logout</button>
+        </div>
+
+        <nav class="tabs">
+            <button data-tab="dashboard" class="active">Dashboard</button>
+            <button data-tab="projects">Projects</button>
+            <button data-tab="tasks">Tasks</button>
+            <button data-tab="materials">Materials</button>
+            <button data-tab="expenses">Expenses</button>
+            <button data-tab="progress">Daily Progress</button>
+        </nav>
+
+        <section id="dashboard" class="tab-content active card">
+            <h2>Dashboard</h2>
+            <div id="dashboardCards" class="grid"></div>
+            <h3>Deadline Alerts</h3>
+            <ul id="deadlineAlerts"></ul>
+        </section>
+
+        <section id="projects" class="tab-content card">
+            <h2>Project Management</h2>
+            <form id="projectForm" class="form-grid">
+                <input type="text" id="projectName" placeholder="Project Name" required>
+                <input type="text" id="projectLocation" placeholder="Location" required>
+                <input type="date" id="projectStartDate" required>
+                <input type="date" id="projectEndDate" required>
+                <input type="number" step="0.01" id="projectBudget" placeholder="Budget" required>
+                <button type="submit">Create Project</button>
+            </form>
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Name</th><th>Location</th><th>Dates</th><th>Budget</th></tr>
+                </thead>
+                <tbody id="projectsTable"></tbody>
+            </table>
+        </section>
+
+        <section id="tasks" class="tab-content card">
+            <h2>Task Management</h2>
+            <form id="taskForm" class="form-grid">
+                <input type="text" id="taskTitle" placeholder="Task Title" required>
+                <input type="text" id="taskDescription" placeholder="Description">
+                <select id="taskProject" required></select>
+                <select id="taskAssignedTo"></select>
+                <input type="date" id="taskDeadline" required>
+                <button type="submit">Add Task</button>
+            </form>
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Task</th><th>Project</th><th>Assigned</th><th>Deadline</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="tasksTable"></tbody>
+            </table>
+        </section>
+
+        <section id="materials" class="tab-content card">
+            <h2>Material Management</h2>
+            <form id="materialForm" class="form-grid">
+                <input type="text" id="materialName" placeholder="Material Name" required>
+                <input type="number" step="0.01" id="materialQty" placeholder="Total Quantity" required>
+                <input type="number" step="0.01" id="materialUsed" placeholder="Used Quantity" value="0" required>
+                <select id="materialProject" required></select>
+                <button type="submit">Add Material</button>
+            </form>
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Name</th><th>Project</th><th>Total Qty</th><th>Used Qty</th></tr>
+                </thead>
+                <tbody id="materialsTable"></tbody>
+            </table>
+        </section>
+
+        <section id="expenses" class="tab-content card">
+            <h2>Expense Tracking</h2>
+            <form id="expenseForm" class="form-grid">
+                <input type="text" id="expenseTitle" placeholder="Expense Title" required>
+                <input type="number" step="0.01" id="expenseAmount" placeholder="Amount" required>
+                <input type="date" id="expenseDate" required>
+                <select id="expenseProject" required></select>
+                <button type="submit">Add Expense</button>
+            </form>
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Title</th><th>Project</th><th>Date</th><th>Amount</th></tr>
+                </thead>
+                <tbody id="expensesTable"></tbody>
+            </table>
+        </section>
+
+        <section id="progress" class="tab-content card">
+            <h2>Daily Progress Tracking</h2>
+            <form id="progressForm" class="form-grid">
+                <textarea id="progressText" placeholder="Daily work update" required></textarea>
+                <input type="date" id="progressDate" required>
+                <input type="text" id="progressImage" placeholder="Image URL (optional)">
+                <select id="progressProject" required></select>
+                <button type="submit">Add Progress Update</button>
+            </form>
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Project</th><th>Updated By</th><th>Date</th><th>Update</th><th>Image</th></tr>
+                </thead>
+                <tbody id="progressTable"></tbody>
+            </table>
+        </section>
+    </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
