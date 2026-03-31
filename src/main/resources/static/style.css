@@ -1,0 +1,138 @@
+:root {
+    --primary: #1f6feb;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1f2937;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 1rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-grid {
+    display: grid;
+    gap: .5rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-bottom: 1rem;
+}
+
+input, select, textarea, button {
+    padding: .6rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+button {
+    background: var(--primary);
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+.danger {
+    background: #dc2626;
+}
+
+.hidden {
+    display: none;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .8rem;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .8rem;
+}
+
+.tabs button {
+    background: #dbeafe;
+    color: #1e3a8a;
+}
+
+.tabs button.active {
+    background: #1d4ed8;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+}
+
+th, td {
+    border-bottom: 1px solid #e5e7eb;
+    padding: .6rem;
+    text-align: left;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: .5rem;
+}
+
+.metric {
+    padding: .8rem;
+    background: #eff6ff;
+    border-radius: 8px;
+}
+
+.hint {
+    font-size: .85rem;
+    color: #4b5563;
+}
+
+@media (max-width: 700px) {
+    .toolbar {
+        flex-direction: column;
+        gap: .5rem;
+        align-items: flex-start;
+    }
+}
